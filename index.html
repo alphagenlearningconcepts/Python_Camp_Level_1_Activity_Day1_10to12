@@ -1,0 +1,4329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Coding Adventures | Alphagen Learning</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+:root{
+  --purple:#5E48C4;
+  --dark:#4A3AAD;
+  --mid:#7B6ED4;
+  --pale:#EAE7FE;
+  --ghost:#F5F4FF;
+  --yellow:#FFD071;
+  --ink:#25243B;
+  --green:#19855A;
+  --red:#C74B57;
+  --screen:#10182B;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  padding:12px;
+  background:#17102D;
+  font-family:Poppins,sans-serif;
+  color:var(--ink);
+}
+
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+
+header{
+  max-width:1320px;
+  margin:0 auto 12px;
+  padding:15px 20px;
+  background:var(--purple);
+  color:white;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo{
+  background:var(--yellow);
+  color:var(--ink);
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.brand-name{
+  font-size:15px;
+  font-weight:800;
+}
+
+.progress{
+  min-width:150px;
+  background:var(--dark);
+  padding:9px 14px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.progress strong{color:var(--yellow)}
+
+.progress-track{
+  height:5px;
+  background:#ffffff30;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:7px;
+}
+
+.progress-fill{
+  height:100%;
+  width:0;
+  background:var(--yellow);
+  transition:width .5s;
+}
+
+.stage{
+  max-width:1320px;
+  min-height:690px;
+  margin:auto;
+  background:white;
+  border-radius:22px;
+  padding:24px 28px;
+}
+
+.slide{display:none}
+.slide.active{display:block}
+
+.center{
+  min-height:630px;
+  text-align:center;
+}
+
+.center.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+h1{
+  font-size:40px;
+  margin:16px 0 8px;
+}
+
+h1 span{color:var(--purple)}
+
+.subtitle{
+  color:#666;
+  font-size:14px;
+  max-width:650px;
+  line-height:1.8;
+}
+
+.tag{
+  display:inline-block;
+  padding:8px 12px;
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  color:var(--purple);
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  font-size:12px;
+  font-weight:800;
+  transition:transform .2s;
+}
+
+.btn:not(:disabled):hover{
+  transform:translateY(-2px);
+}
+
+.btn-purple{
+  background:var(--purple);
+  color:white;
+}
+
+.btn-yellow{
+  background:var(--yellow);
+  color:var(--ink);
+}
+
+.btn-light{
+  background:var(--ghost);
+  color:var(--purple);
+  border:1px solid var(--pale);
+}
+
+.topline,.bottom{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+  margin:15px 0;
+}
+
+.panel{
+  min-width:0;
+  border:2px solid var(--pale);
+  border-radius:16px;
+  padding:17px;
+}
+
+.panel h2{
+  font-size:22px;
+  margin:0 0 8px;
+}
+
+.task{
+  font-size:13px;
+  color:#575568;
+  line-height:1.7;
+  margin:0 0 13px;
+}
+
+.steps{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-bottom:15px;
+}
+
+.step{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.step-number{
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:var(--pale);
+  color:var(--purple);
+  border-radius:7px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.concepts{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
+.concept{
+  background:#FFF3D0;
+  border:1px solid var(--yellow);
+  padding:5px 10px;
+  border-radius:7px;
+  font:600 12px "Fira Code",monospace;
+}
+
+.panel-label{
+  color:var(--purple);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.visual{
+  padding:10px;
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  border-radius:13px;
+}
+
+.scene{
+  min-height:300px;
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+  background:#13213A;
+}
+
+.scene svg{
+  width:100%;
+  height:300px;
+  display:block;
+}
+
+.scene-note{
+  min-height:23px;
+  margin-top:9px;
+  text-align:center;
+  font-size:11px;
+  font-weight:700;
+  color:var(--purple);
+}
+
+.code-editor{
+  width:100%;
+  min-height:245px;
+  resize:vertical;
+  border:0;
+  outline:0;
+  background:var(--screen);
+  color:#F0F5FF;
+  border-radius:10px;
+  padding:15px;
+  font:13px/1.8 "Fira Code",monospace;
+  tab-size:4;
+}
+
+.expected-box{
+  background:#FFF8E6;
+  border:1px solid var(--yellow);
+  border-radius:10px;
+  padding:11px;
+  margin-top:12px;
+}
+
+.expected-box pre{
+  margin:6px 0 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:12px/1.8 "Fira Code",monospace;
+  tab-size:4;
+}
+
+.example-note{
+  font-size:11px;
+  color:#78643B;
+  margin-top:7px;
+}
+
+.input-area{
+  padding:11px;
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  border-radius:10px;
+  margin-top:10px;
+}
+
+.input-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+
+.input-field label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+
+.input-field input{
+  width:100%;
+  border:1px solid #C8C0E8;
+  border-radius:8px;
+  padding:9px;
+  font-size:12px;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:11px;
+}
+
+.output{
+  background:var(--screen);
+  color:#E4ECFF;
+  min-height:85px;
+  max-height:200px;
+  overflow:auto;
+  padding:12px;
+  border-radius:10px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:12px/1.7 "Fira Code",monospace;
+  tab-size:4;
+  margin-top:10px;
+}
+
+.feedback{
+  font-size:12px;
+  font-weight:700;
+  min-height:25px;
+  margin-top:9px;
+  white-space:pre-wrap;
+}
+
+.feedback.good{color:var(--green)}
+.feedback.bad{color:var(--red)}
+
+.navigation{
+  max-width:1320px;
+  margin:12px auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.nav-btn{
+  background:#291C61;
+  color:var(--yellow);
+  border:2px solid var(--purple);
+  border-radius:10px;
+  padding:10px 19px;
+  font-size:12px;
+  font-weight:800;
+}
+
+.nav-info{
+  color:white;
+  font-size:12px;
+}
+
+.hero{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin:28px 0;
+}
+
+.hero-card{
+  width:145px;
+  height:145px;
+  background:var(--ghost);
+  border:2px solid var(--pale);
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.hero-card i{
+  font-size:44px;
+  color:var(--purple);
+  animation:float 3s ease-in-out infinite;
+}
+
+.hero-card:nth-child(2) i{animation-delay:.5s}
+.hero-card:nth-child(3) i{animation-delay:1s}
+.hero-card:nth-child(4) i{animation-delay:1.5s}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+.level-map{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:12px 0;
+}
+
+.level{
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  background:var(--ghost);
+  color:#A39CB9;
+  border:1px solid var(--pale);
+  font-size:11px;
+  font-weight:800;
+}
+
+.level.current{
+  background:var(--purple);
+  color:white;
+}
+
+.level.done{
+  background:#DDF5E8;
+  color:var(--green);
+  border-color:#A7DFC0;
+}
+
+.finish-score{
+  background:#FFF3CC;
+  border:2px solid var(--yellow);
+  border-radius:15px;
+  padding:20px 45px;
+  margin:20px 0;
+}
+
+.finish-score strong{
+  display:block;
+  font-size:42px;
+  color:var(--purple);
+}
+
+/* PERSONALISED VISUAL CARDS */
+
+.profile-scene{
+  min-height:300px;
+  padding:17px;
+  background:linear-gradient(145deg,#DED9FF,#F5F4FF);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+}
+
+.profile-heading{
+  text-align:center;
+  color:var(--purple);
+  font-size:17px;
+  font-weight:800;
+  margin-bottom:3px;
+}
+
+.profile-card{
+  background:white;
+  border:1px solid #D4CBEF;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  padding:13px;
+  gap:14px;
+  min-height:70px;
+  transition:transform .4s,background .4s;
+}
+
+.profile-icon{
+  width:47px;
+  height:47px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--pale);
+  color:var(--purple);
+  font-size:22px;
+}
+
+.profile-card:nth-child(3) .profile-icon{
+  background:#FFF0CA;
+  color:#A56B16;
+}
+
+.profile-card:nth-child(4) .profile-icon{
+  background:#DDF5E8;
+  color:#19855A;
+}
+
+.profile-content{
+  min-width:0;
+  flex:1;
+}
+
+.profile-label{
+  font-size:10px;
+  font-weight:700;
+  color:#77718D;
+  text-transform:uppercase;
+}
+
+.profile-value{
+  font-size:17px;
+  font-weight:800;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+
+.profile-card.revealed{
+  animation:cardPop .55s ease forwards;
+  border-color:#A79AE7;
+}
+
+@keyframes cardPop{
+  0%{transform:scale(.93);opacity:.4}
+  70%{transform:scale(1.025)}
+  100%{transform:scale(1);opacity:1}
+}
+
+.weekend-scene{
+  min-height:300px;
+  background:linear-gradient(#B5E3FF,#E6F7FF);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.timeline-item{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin:8px 0;
+}
+
+.timeline-number{
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:var(--purple);
+  color:white;
+  font-weight:800;
+  box-shadow:0 4px 0 #4A3AAD;
+}
+
+.timeline-card{
+  flex:1;
+  min-width:0;
+  background:white;
+  border-radius:12px;
+  padding:13px;
+  font-size:14px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.timeline-card.revealed{
+  animation:slideIn .6s ease both;
+}
+
+@keyframes slideIn{
+  from{transform:translateX(30px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+
+.subject-scene{
+  background:#EAE7FE;
+  min-height:300px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+}
+
+.subject-card{
+  padding:13px;
+  background:white;
+  border-radius:12px;
+}
+
+.subject-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  font-weight:800;
+  gap:10px;
+  overflow-wrap:anywhere;
+}
+
+.rating-track{
+  height:12px;
+  background:#EAE7FE;
+  border-radius:12px;
+  margin-top:10px;
+  overflow:hidden;
+}
+
+.rating-fill{
+  height:100%;
+  width:0;
+  border-radius:12px;
+  background:linear-gradient(90deg,#7B6ED4,#5E48C4);
+  transition:width 1.2s ease;
+}
+
+.interest-scene{
+  min-height:300px;
+  background:linear-gradient(135deg,#F1E8FF,#DDEAFF);
+  padding:16px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-content:center;
+  gap:10px;
+}
+
+.interest-card{
+  background:white;
+  padding:18px 7px;
+  border-radius:15px;
+  text-align:center;
+  border:2px solid transparent;
+  transition:.4s;
+}
+
+.interest-card i{
+  display:block;
+  color:var(--purple);
+  font-size:35px;
+  margin:10px 0 18px;
+}
+
+.interest-card strong{
+  font-size:12px;
+}
+
+.interest-status{
+  margin-top:13px;
+  background:#F0EDF7;
+  color:#77718D;
+  padding:7px 3px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.interest-card.yes{
+  border-color:#73C8A1;
+  background:#F1FFF7;
+  animation:cardPop .5s;
+}
+
+.interest-card.yes .interest-status{
+  background:#DDF5E8;
+  color:var(--green);
+}
+
+.interest-card.no{
+  border-color:#D9D3E8;
+}
+
+.interest-card.no .interest-status{
+  background:#EAE7FE;
+  color:var(--purple);
+}
+
+.project-scene{
+  min-height:300px;
+  background:linear-gradient(135deg,#DCD6FF,#E7F2FF);
+  padding:17px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
+}
+
+.project-window{
+  background:white;
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 8px 20px #5E48C420;
+}
+
+.project-bar{
+  background:var(--purple);
+  color:white;
+  padding:11px 14px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--yellow);
+}
+
+.project-body{
+  padding:18px;
+  text-align:center;
+}
+
+.project-body>i{
+  font-size:34px;
+  color:var(--purple);
+  margin-bottom:10px;
+}
+
+.project-name{
+  font-size:21px;
+  font-weight:800;
+  color:var(--purple);
+  overflow-wrap:anywhere;
+}
+
+.project-type{
+  font-size:12px;
+  color:#77718D;
+  margin:4px 0 15px;
+  overflow-wrap:anywhere;
+}
+
+.feature{
+  display:flex;
+  align-items:center;
+  text-align:left;
+  gap:10px;
+  padding:10px;
+  background:var(--ghost);
+  border-radius:8px;
+  margin-top:8px;
+  font-size:12px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+.feature i{color:var(--green)}
+
+.feature.revealed{
+  animation:slideIn .6s both;
+}
+
+/* SVG ANIMATIONS */
+
+.reveal{
+  opacity:0;
+  animation:reveal .6s ease forwards;
+}
+
+@keyframes reveal{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.race-drive{
+  animation:drive 2.4s ease-in-out forwards;
+}
+
+@keyframes drive{
+  from{transform:translateX(0)}
+  to{transform:translateX(340px)}
+}
+
+.jersey-pop{
+  transform-origin:280px 150px;
+  animation:jerseyPop .8s ease-out forwards;
+}
+
+@keyframes jerseyPop{
+  0%{transform:scale(.3);opacity:0}
+  75%{transform:scale(1.08);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+
+.tea-fill{
+  transform-origin:bottom;
+  transform-box:fill-box;
+  animation:teaFill 1.5s ease-out forwards;
+}
+
+@keyframes teaFill{
+  from{transform:scaleY(0)}
+  to{transform:scaleY(1)}
+}
+
+.pearl-drop{
+  animation:pearlDrop .7s ease-in forwards;
+}
+
+@keyframes pearlDrop{
+  from{transform:translateY(-100px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+.character-jump{
+  animation:characterJump .65s ease-in-out 2;
+}
+
+@keyframes characterJump{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-28px)}
+}
+
+@media(max-width:900px){
+  .workspace{grid-template-columns:1fr}
+  .stage{padding:18px}
+}
+
+@media(max-width:500px){
+  h1{font-size:28px}
+  .brand-name{font-size:12px}
+  .panel{padding:12px}
+  .input-grid{grid-template-columns:1fr}
+  .hero-card{width:110px;height:115px}
+  .hero-card i{font-size:34px}
+  .nav-info{display:none}
+  .interest-scene{gap:5px;padding:10px}
+  .interest-card i{font-size:25px}
+  .interest-card strong{font-size:10px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <span class="logo">ALPHAGEN LEARNING</span>
+    <span class="brand-name">Python Coding Adventures</span>
+  </div>
+
+  <div class="progress">
+    Completed: <strong id="progress">0</strong> / 10
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<main class="stage">
+
+<section id="intro" class="slide active center">
+
+  <span class="tag">PYTHON BEGINNER CHALLENGES</span>
+
+  <h1>Your Python <span>Adventure!</span></h1>
+
+  <p class="subtitle">
+    Share your interests, explore your favourite activities
+    and bring your ideas to life with Python.
+  </p>
+
+  <div class="hero">
+
+    <div class="hero-card">
+      <i class="fa-solid fa-futbol"></i>
+      Sports
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-flag-checkered"></i>
+      F1 Racing
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-gamepad"></i>
+      Gaming
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-lightbulb"></i>
+      Your Ideas
+    </div>
+
+  </div>
+
+  <div class="concepts">
+    <span class="concept">print()</span>
+    <span class="concept">\n</span>
+    <span class="concept">'''</span>
+    <span class="concept">\t</span>
+    <span class="concept">Variables</span>
+    <span class="concept">Data Types</span>
+    <span class="concept">input()</span>
+  </div>
+
+  <button class="btn btn-yellow" onclick="start()">
+    Start Adventure
+    <i class="fa-solid fa-arrow-right"></i>
+  </button>
+
+</section>
+
+<section id="challenge" class="slide">
+
+  <div class="topline">
+    <span class="tag" id="counter"></span>
+    <span class="tag" id="topic"></span>
+  </div>
+
+  <div class="level-map" id="levelMap"></div>
+
+  <div class="workspace">
+
+    <div class="panel">
+
+      <h2 id="challengeTitle"></h2>
+
+      <p class="task" id="task"></p>
+
+      <div class="steps" id="steps"></div>
+
+      <div class="concepts" id="concepts"></div>
+
+      <div class="panel-label">Watch Your Code Come Alive</div>
+
+      <div class="visual">
+        <div class="scene" id="scene"></div>
+
+        <div class="scene-note" id="sceneNote">
+          Run your code to activate the animation.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-light" onclick="replayAnimation()">
+          <i class="fa-solid fa-rotate-right"></i>
+          Replay Animation
+        </button>
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="panel-label">Write Your Python Code</div>
+
+      <textarea
+        id="editor"
+        class="code-editor"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+      ></textarea>
+
+      <div class="input-area" id="inputArea" hidden>
+
+        <div class="panel-label">Test Inputs</div>
+
+        <div class="input-grid" id="inputGrid"></div>
+
+      </div>
+
+      <div class="expected-box">
+
+        <div class="panel-label" id="expectedLabel">
+          Expected Output
+        </div>
+
+        <pre id="expectedOutput"></pre>
+
+        <div class="example-note" id="exampleNote"></div>
+
+      </div>
+
+      <div class="actions">
+
+        <button class="btn btn-purple" id="runBtn"
+          onclick="runCode()">
+          <i class="fa-solid fa-play"></i>
+          Run Code
+        </button>
+
+        <button class="btn btn-light" id="resetBtn"
+          onclick="resetCode()">
+          <i class="fa-solid fa-rotate-right"></i>
+          Reset
+        </button>
+
+        <button class="btn btn-light" onclick="copyCode()">
+          <i class="fa-solid fa-copy"></i>
+          Copy Code
+        </button>
+
+      </div>
+
+      <div class="output" id="output">
+        Output will appear here...
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+
+    </div>
+
+  </div>
+
+  <div class="bottom">
+
+    <span class="tag" id="hint"></span>
+
+    <button class="btn btn-purple" id="nextChallenge"
+      onclick="nextChallenge()" disabled>
+      Next Challenge
+    </button>
+
+  </div>
+
+</section>
+
+<section id="finish" class="slide center">
+
+  <span class="tag">ADVENTURE COMPLETED</span>
+
+  <h1>Python <span>Champion!</span></h1>
+
+  <div style="font-size:85px;color:#FFD071;margin:20px">
+    <i class="fa-solid fa-trophy"></i>
+  </div>
+
+  <p class="subtitle">
+    You completed all 10 Python challenges!
+  </p>
+
+  <div class="finish-score">
+    <div style="font-size:12px;font-weight:800">
+      CHALLENGES COMPLETED
+    </div>
+    <strong>10 / 10</strong>
+  </div>
+
+  <button class="btn btn-yellow" onclick="restart()">
+    Play Again
+  </button>
+
+</section>
+
+</main>
+
+<div class="navigation">
+
+  <button class="nav-btn" id="prevBtn"
+    onclick="previous()" disabled>
+    <i class="fa-solid fa-arrow-left"></i>
+    Previous
+  </button>
+
+  <span class="nav-info" id="navInfo">
+    Python Coding Adventures
+  </span>
+
+  <button class="nav-btn" id="navNext"
+    onclick="forward()">
+    Next <i class="fa-solid fa-arrow-right"></i>
+  </button>
+
+</div>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const field=(label,value,type="text")=>({
+  label,
+  value:String(value),
+  type
+});
+
+const personal=(label,example,type="text")=>({
+  label,
+  example,
+  type,
+  personal:true
+});
+
+const fixed=(label,value)=>({
+  label,
+  value,
+  type:typeof value
+});
+
+/* ==================================================
+   TEN CHALLENGES
+================================================== */
+
+const challenges=[
+
+/* 1. MY FAVOURITE THINGS */
+
+{
+  title:"My Favourite Things",
+  topic:"Print",
+  description:"Introduce yourself through your favourite things!",
+
+  steps:[
+    "Use three print() statements.",
+    "Print your favourite book or movie.",
+    "Print your favourite food and hobby."
+  ],
+
+  concepts:["print()"],
+  hint:"Use quotes around text.",
+
+  personalised:true,
+
+  starter:
+`# My Favourite Things
+
+# Print your favourite book or movie
+
+# Print your favourite food
+
+# Print your favourite hobby
+
+`,
+
+  expected:()=>[
+    personal("Favourite book or movie","Cars"),
+    personal("Favourite food","Chicken Rice"),
+    personal("Favourite hobby","Football")
+  ],
+
+  rule:{printCount:3},
+
+  visual:"favourites"
+},
+
+/* 2. MY DREAM WEEKEND */
+
+{
+  title:"My Dream Weekend",
+  topic:"Print with \\n",
+  description:"What would your perfect weekend look like?",
+
+  steps:[
+    "Think of three activities you enjoy.",
+    "Use only one print() statement.",
+    "Use \\n to display each activity on a new line."
+  ],
+
+  concepts:["print()","\\n"],
+  hint:"\\n moves the text to a new line.",
+
+  personalised:true,
+
+  starter:
+`# My Dream Weekend
+
+# Use one print statement with \\n
+
+`,
+
+  expected:()=>[
+    personal("Activity 1","Play football"),
+    personal("Activity 2","Visit the arcade"),
+    personal("Activity 3","Watch a movie")
+  ],
+
+  rule:{
+    printCount:1,
+    newline:true
+  },
+
+  visual:"weekend"
+},
+
+/* 3. SINGAPORE F1 NIGHT RACE */
+
+{
+  title:"Singapore F1 Night Race",
+  topic:"Triple Quotes",
+  description:"Get the race started at Marina Bay!",
+
+  steps:[
+    "Use one print() statement.",
+    "Use triple single quotes (''').",
+    "Display the race announcement on four lines."
+  ],
+
+  concepts:["print()","'''"],
+  hint:"Triple quotes allow multiple lines of text.",
+
+  starter:
+`# Singapore F1 Night Race
+
+# Use triple single quotes
+
+`,
+
+  expected:()=>[
+    "Singapore Grand Prix",
+    "Drivers ready",
+    "Lights out",
+    "Go!"
+  ],
+
+  rule:{
+    printCount:1,
+    triple:true
+  },
+
+  visual:"race"
+},
+
+/* 4. FAVOURITE SUBJECTS */
+
+{
+  title:"My Favourite Subjects",
+  topic:"Print with \\t",
+  description:"Which school subjects do you enjoy the most?",
+
+  steps:[
+    "Print the headings Subject and Rating.",
+    "Choose three subjects you enjoy.",
+    "Give each subject a rating from 1 to 10.",
+    "Use \\t between the subject and its rating."
+  ],
+
+  concepts:["print()","\\t"],
+  hint:"\\t adds a tab space between columns.",
+
+  personalised:true,
+
+  starter:
+`# My Favourite Subjects
+
+# Print the headings
+
+# Print three subjects and their ratings
+
+`,
+
+  example:
+`Subject\tRating
+Science\t10
+Maths\t8
+Art\t9`,
+
+  expected:()=>[],
+
+  rule:{tab:true},
+
+  special:"subjects",
+
+  visual:"subjects"
+},
+
+/* 5. FOOTBALL JERSEY */
+
+{
+  title:"Football Jersey Designer",
+  topic:"String and Integer Variables",
+  description:"Create a jersey for your favourite football player or an imaginary player.",
+
+  steps:[
+    "Create a string variable called player.",
+    "Create an integer variable called number.",
+    "Choose your own player name and jersey number.",
+    "Print both variables with their labels."
+  ],
+
+  concepts:["Variables","str","int"],
+  hint:"Text uses quotes. Whole numbers do not.",
+
+  personalised:true,
+
+  starter:
+`# Football Jersey Designer
+
+# Create the player variable
+
+# Create the number variable
+
+# Print both variables
+
+`,
+
+  expected:()=>[
+    personal("Player","Ronaldo"),
+    personal("Number",7,"int")
+  ],
+
+  rule:{
+    types:{
+      player:"str",
+      number:"int"
+    },
+
+    outputVariables:{
+      0:"player",
+      1:"number"
+    },
+
+    ranges:{
+      number:[0,99]
+    }
+  },
+
+  visual:"jersey"
+},
+
+/* 6. BUBBLE TEA */
+
+{
+  title:"Bubble Tea Order",
+  topic:"String, Integer and Float",
+  description:"Create an order display for a bubble tea shop.",
+
+  steps:[
+    "Store your favourite drink in drink.",
+    "Store 2 in cups.",
+    "Store 4.5 in price.",
+    "Print all three variables with their labels."
+  ],
+
+  concepts:["str","int","float"],
+  hint:"A float is a number with a decimal point.",
+
+  personalised:true,
+
+  starter:
+`# Bubble Tea Order
+
+# Create the drink variable
+
+# Create the cups variable
+
+# Create the price variable
+
+# Print the order details
+
+`,
+
+  expected:()=>[
+    personal("Drink","Milk Tea"),
+    fixed("Cups",2),
+    fixed("Price",4.5)
+  ],
+
+  rule:{
+    variables:{
+      cups:2,
+      price:4.5
+    },
+
+    types:{
+      drink:"str",
+      cups:"int",
+      price:"float"
+    },
+
+    outputVariables:{
+      0:"drink",
+      1:"cups",
+      2:"price"
+    }
+  },
+
+  visual:"bubbletea"
+},
+
+/* 7. ALL ABOUT MY INTERESTS */
+
+{
+  title:"All About My Interests",
+  topic:"Boolean Data Type",
+  description:"Tell your teacher which activities you enjoy.",
+
+  steps:[
+    "Create three variables: gaming, sports and art.",
+    "Use True if you enjoy an activity.",
+    "Use False if you do not.",
+    "Print all three variables with their labels."
+  ],
+
+  concepts:["bool","True","False"],
+  hint:"True and False do not use quotes.",
+
+  personalised:true,
+
+  starter:
+`# All About My Interests
+
+# Create three Boolean variables
+
+# Print your interests
+
+`,
+
+  expected:()=>[
+    personal("Gaming",true,"bool"),
+    personal("Sports",true,"bool"),
+    personal("Art",false,"bool")
+  ],
+
+  rule:{
+    types:{
+      gaming:"bool",
+      sports:"bool",
+      art:"bool"
+    },
+
+    outputVariables:{
+      0:"gaming",
+      1:"sports",
+      2:"art"
+    }
+  },
+
+  visual:"interests"
+},
+
+/* 8. GAME CHARACTER CREATOR */
+
+{
+  title:"Game Character Creator",
+  topic:"String Input",
+  description:"Imagine a new character for a game you enjoy.",
+
+  steps:[
+    "Input your favourite game.",
+    "Input a character name.",
+    "Input a special power.",
+    "Print all three details with their labels."
+  ],
+
+  concepts:["input()","str"],
+  hint:"Store each input in a variable.",
+
+  inputs:[
+    field("Favourite game","Minecraft"),
+    field("Character name","Pixel"),
+    field("Special power","Flying")
+  ],
+
+  tests:[
+    ["Minecraft","Pixel","Flying"],
+    ["Roblox","Ninja","Super Speed"],
+    ["Pokemon","Spark","Teleportation"],
+    ["My own game","Star","Invisibility"]
+  ],
+
+  starter:
+`# Game Character Creator
+
+# Input the favourite game
+
+# Input the character name
+
+# Input the special power
+
+# Print the character details
+
+`,
+
+  expected:v=>[
+    fixed("Game",v[0]),
+    fixed("Character",v[1]),
+    fixed("Power",v[2])
+  ],
+
+  rule:{inputCount:3},
+
+  visual:"character"
+},
+
+/* 9. F1 DRIVER DASHBOARD */
+
+{
+  title:"F1 Driver Dashboard",
+  topic:"Numeric Inputs",
+  description:"Create a dashboard for your virtual racing driver.",
+
+  steps:[
+    "Input a driver nickname.",
+    "Input the number of laps using int().",
+    "Input the lap time using float().",
+    "Print all three details."
+  ],
+
+  concepts:["input()","int()","float()"],
+  hint:"Convert numeric inputs to the correct data type.",
+
+  inputs:[
+    field("Driver nickname","Speedster"),
+    field("Laps completed",5,"int"),
+    field("Lap time in seconds",92.5,"float")
+  ],
+
+  tests:[
+    ["Speedster","5","92.5"],
+    ["Rocket","10","90"],
+    ["Flash","3","95.75"],
+    ["Thunder","12","88.0"],
+    ["Ace","7","91.25"]
+  ],
+
+  starter:
+`# F1 Driver Dashboard
+
+# Input the driver nickname
+
+# Input the number of laps
+
+# Input the lap time
+
+# Print the dashboard details
+
+`,
+
+  expected:v=>[
+    fixed("Driver",v[0]),
+    fixed("Laps",Number(v[1])),
+    fixed("Lap time",Number(v[2]))
+  ],
+
+  rule:{
+    inputCount:3,
+    conversions:[
+      {name:"int",index:1},
+      {name:"float",index:2}
+    ]
+  },
+
+  visual:"dashboard"
+},
+
+/* 10. MY DREAM CREATION */
+
+{
+  title:"My Dream Creation",
+  topic:"Final Challenge",
+  description:"What would you love to create using coding?",
+
+  steps:[
+    "Input the type of project and its name.",
+    "Input two features you would like to add.",
+    "Print the heading using triple quotes.",
+    "Print all four project details."
+  ],
+
+  concepts:["input()","Variables","'''"],
+  hint:"Your project can be a game, app, robot or something else.",
+
+  inputs:[
+    field("Project type","Football Game"),
+    field("Project name","Super Striker"),
+    field("Feature 1","Multiplayer"),
+    field("Feature 2","Custom Teams")
+  ],
+
+  tests:[
+    ["Football Game","Super Striker","Multiplayer","Custom Teams"],
+    ["Robot","Robo Buddy","Voice Control","Dancing"],
+    ["Racing Game","Speed Rush","New Tracks","Car Colours"],
+    ["Drawing App","Colour World","Rainbow Brush","Stickers"]
+  ],
+
+  starter:
+`# My Dream Creation
+
+# Input the project type
+
+# Input the project name
+
+# Input two features
+
+# Print the heading using triple quotes
+
+# Print the project details
+
+`,
+
+  expected:v=>[
+    "MY DREAM PROJECT",
+    "PROJECT PLAN",
+    fixed("Type",v[0]),
+    fixed("Name",v[1]),
+    fixed("Feature 1",v[2]),
+    fixed("Feature 2",v[3])
+  ],
+
+  rule:{
+    inputCount:4,
+    triple:true
+  },
+
+  visual:"project"
+}
+
+];
+
+/* ==================================================
+   APPLICATION STATE
+================================================== */
+
+let current=-1;
+let completed=new Set();
+let savedCode={};
+let savedInputs={};
+let lastRun={};
+let running=false;
+let timers=[];
+let animationToken=0;
+
+function schedule(fn,delay){
+
+  const token=animationToken;
+
+  const timer=setTimeout(()=>{
+    if(token===animationToken)fn();
+  },delay);
+
+  timers.push(timer);
+}
+
+function clearAnimation(){
+
+  animationToken++;
+  timers.forEach(clearTimeout);
+  timers=[];
+}
+
+function show(id){
+
+  document.querySelectorAll(".slide").forEach(el=>{
+    el.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+
+  updateNav();
+}
+
+function start(){
+
+  current=0;
+  render();
+}
+
+function saveCurrent(){
+
+  if(current>=0 && current<challenges.length){
+
+    savedCode[current]=$("editor").value;
+    savedInputs[current]=getValues();
+  }
+}
+
+function nextChallenge(){
+
+  if(running || !completed.has(current))return;
+
+  saveCurrent();
+
+  current++;
+
+  render();
+}
+
+function previous(){
+
+  if(running || current<0)return;
+
+  saveCurrent();
+
+  current--;
+
+  render();
+}
+
+function forward(){
+
+  if(running)return;
+
+  if(current===-1){
+    start();
+    return;
+  }
+
+  if(current<challenges.length){
+    nextChallenge();
+  }
+}
+
+function updateNav(){
+
+  $("progress").textContent=completed.size;
+
+  $("progressFill").style.width=
+    `${completed.size/challenges.length*100}%`;
+
+  $("prevBtn").disabled=running || current<0;
+
+  $("navNext").disabled=
+    running ||
+    current>=challenges.length ||
+    (current>=0 && !completed.has(current));
+
+  $("navInfo").textContent=
+    current<0
+      ?"Python Coding Adventures"
+      :current>=challenges.length
+        ?"Adventure Completed"
+        :`Challenge ${current+1} / ${challenges.length}`;
+
+  renderLevelMap();
+}
+
+function renderLevelMap(){
+
+  const map=$("levelMap");
+
+  map.replaceChildren();
+
+  challenges.forEach((c,i)=>{
+
+    const level=document.createElement("div");
+
+    level.className="level";
+
+    if(completed.has(i)){
+      level.classList.add("done");
+      level.textContent="✓";
+    }else{
+      level.textContent=i+1;
+    }
+
+    if(i===current){
+      level.classList.add("current");
+    }
+
+    map.append(level);
+  });
+}
+
+function restart(){
+
+  if(running)return;
+
+  clearAnimation();
+
+  current=-1;
+  completed.clear();
+
+  savedCode={};
+  savedInputs={};
+  lastRun={};
+
+  show("intro");
+}
+
+/* ==================================================
+   INPUT HANDLING
+================================================== */
+
+function getValues(){
+
+  const c=challenges[current];
+
+  if(!c)return [];
+
+  return (c.inputs||[]).map(
+    (_,i)=>$("userInput"+i).value.trim()
+  );
+}
+
+function validateInputs(c,values){
+
+  const fields=c.inputs||[];
+
+  for(let i=0;i<fields.length;i++){
+
+    const f=fields[i];
+    const value=values[i];
+
+    if(!value){
+      return "Complete all test inputs.";
+    }
+
+    if(value.length>60){
+      return f.label+": Use a shorter answer.";
+    }
+
+    if(f.type==="int"){
+
+      if(!/^\+?\d+$/.test(value) ||
+         !Number.isSafeInteger(Number(value)) ||
+         Number(value)>1000000){
+
+        return f.label+
+          ": Enter a whole number, such as 5.";
+      }
+    }
+
+    if(f.type==="float"){
+
+      const pattern=
+        /^\+?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+
+      if(!pattern.test(value) ||
+         !Number.isFinite(Number(value)) ||
+         Number(value)>1000000){
+
+        return f.label+
+          ": Enter a number, such as 92.5.";
+      }
+    }
+  }
+
+  return null;
+}
+
+function formatValue(value){
+
+  if(typeof value==="boolean"){
+    return value?"True":"False";
+  }
+
+  return String(value);
+}
+
+function expectedText(c,values){
+
+  if(c.example)return c.example;
+
+  return c.expected(values).map(item=>{
+
+    if(typeof item==="string"){
+      return item;
+    }
+
+    const value=item.personal
+      ?item.example
+      :item.value;
+
+    return `${item.label}: ${formatValue(value)}`;
+
+  }).join("\n");
+}
+
+function updateExpected(){
+
+  const c=challenges[current];
+
+  const values=getValues();
+
+  const error=validateInputs(c,values);
+
+  $("expectedOutput").textContent=
+    error||expectedText(c,values);
+
+  $("expectedLabel").textContent=
+    c.personalised
+      ?"Example Output"
+      :"Expected Output";
+
+  $("exampleNote").textContent=
+    c.personalised
+      ?"Use your own answers. The labels show the output format."
+      :c.inputs
+        ?"Change the test inputs to try different answers."
+        :"";
+}
+
+function renderInputs(){
+
+  const c=challenges[current];
+  const fields=c.inputs||[];
+
+  $("inputGrid").replaceChildren();
+
+  $("inputArea").hidden=fields.length===0;
+
+  fields.forEach((f,i)=>{
+
+    const wrap=document.createElement("div");
+    wrap.className="input-field";
+
+    const label=document.createElement("label");
+
+    label.textContent=f.label;
+    label.htmlFor="userInput"+i;
+
+    const input=document.createElement("input");
+
+    input.id="userInput"+i;
+    input.type="text";
+    input.maxLength=60;
+    input.autocomplete="off";
+
+    input.inputMode=
+      f.type==="int"?"numeric":
+      f.type==="float"?"decimal":"text";
+
+    input.value=savedInputs[current]?.[i]??f.value;
+
+    input.addEventListener("input",()=>{
+
+      savedInputs[current]=getValues();
+
+      updateExpected();
+
+      invalidateCurrent();
+
+      $("output").textContent=
+        "Run your code with the new inputs.";
+    });
+
+    wrap.append(label,input);
+
+    $("inputGrid").append(wrap);
+  });
+
+  updateExpected();
+}
+
+/* ==================================================
+   RENDER CHALLENGES
+================================================== */
+
+function render(){
+
+  clearAnimation();
+
+  if(current<0){
+
+    show("intro");
+    return;
+  }
+
+  if(current>=challenges.length){
+
+    show("finish");
+    celebrate(180);
+    return;
+  }
+
+  const c=challenges[current];
+
+  $("counter").textContent=
+    `Challenge ${current+1} of ${challenges.length}`;
+
+  $("topic").textContent=c.topic;
+  $("challengeTitle").textContent=c.title;
+  $("task").textContent=c.description;
+  $("hint").textContent=c.hint;
+
+  $("steps").replaceChildren();
+
+  c.steps.forEach((text,i)=>{
+
+    const row=document.createElement("div");
+    row.className="step";
+
+    const number=document.createElement("span");
+    number.className="step-number";
+    number.textContent=i+1;
+
+    const content=document.createElement("span");
+    content.textContent=text;
+
+    row.append(number,content);
+
+    $("steps").append(row);
+  });
+
+  $("concepts").replaceChildren();
+
+  c.concepts.forEach(text=>{
+
+    const span=document.createElement("span");
+
+    span.className="concept";
+    span.textContent=text;
+
+    $("concepts").append(span);
+  });
+
+  $("editor").value=savedCode[current]??c.starter;
+
+  $("output").textContent=
+    lastRun[current]?.output||
+    "Output will appear here...";
+
+  $("feedback").textContent="";
+  $("feedback").className="feedback";
+
+  $("nextChallenge").disabled=!completed.has(current);
+
+  $("nextChallenge").textContent=
+    current===challenges.length-1
+      ?"Finish Adventure"
+      :"Next Challenge";
+
+  renderInputs();
+
+  show("challenge");
+
+  buildVisual();
+
+  if(completed.has(current)){
+
+    showFeedback("Challenge completed!",true);
+
+    if(lastRun[current]){
+      animateExecution(lastRun[current]);
+    }
+  }
+}
+
+function invalidateCurrent(){
+
+  completed.delete(current);
+
+  delete lastRun[current];
+
+  $("nextChallenge").disabled=true;
+
+  $("feedback").textContent="";
+  $("feedback").className="feedback";
+
+  $("output").textContent=
+    "Run your updated code.";
+
+  clearAnimation();
+
+  buildVisual();
+
+  updateNav();
+}
+
+function resetCode(){
+
+  if(running)return;
+
+  $("editor").value=challenges[current].starter;
+
+  savedCode[current]=$("editor").value;
+
+  invalidateCurrent();
+
+  $("output").textContent="Output will appear here...";
+}
+
+async function copyCode(){
+
+  try{
+
+    await navigator.clipboard.writeText(
+      $("editor").value
+    );
+
+    showFeedback("Code copied!",true);
+
+  }catch{
+
+    $("editor").focus();
+    $("editor").select();
+
+    showFeedback("Press Ctrl+C or Cmd+C to copy.",true);
+  }
+}
+
+/* ==================================================
+   VISUAL HELPERS
+================================================== */
+
+function svg(markup){
+
+  return `
+    <svg viewBox="0 0 560 300"
+      xmlns="http://www.w3.org/2000/svg">
+
+      <defs>
+
+        <linearGradient id="sky" x2="0" y2="1">
+          <stop stop-color="#85C9FF"/>
+          <stop offset="1" stop-color="#E5F6FF"/>
+        </linearGradient>
+
+        <linearGradient id="night" x2="0" y2="1">
+          <stop stop-color="#101A3B"/>
+          <stop offset="1" stop-color="#464775"/>
+        </linearGradient>
+
+      </defs>
+
+      ${markup}
+
+    </svg>
+  `;
+}
+
+function escapeHTML(value){
+
+  return String(value)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#39;");
+}
+
+function text(x,y,value,size=16,color="#FFFFFF",
+              id="",anchor="middle"){
+
+  return `
+    <text
+      ${id?`id="${id}"`:""}
+      x="${x}" y="${y}"
+      font-family="Poppins, sans-serif"
+      font-size="${size}"
+      font-weight="700"
+      fill="${color}"
+      text-anchor="${anchor}"
+    >${escapeHTML(value)}</text>
+  `;
+}
+
+function rect(x,y,w,h,fill,rx=0){
+
+  return `
+    <rect x="${x}" y="${y}"
+      width="${w}" height="${h}"
+      rx="${rx}" fill="${fill}"/>
+  `;
+}
+
+function setText(id,value){
+
+  const el=$(id);
+
+  if(el)el.textContent=value;
+}
+
+function addClass(id,className){
+
+  const el=$(id);
+
+  if(el)el.classList.add(className);
+}
+
+function note(message){
+
+  $("sceneNote").textContent=message;
+}
+
+function showGroup(id){
+
+  const el=$(id);
+
+  if(el){
+
+    el.setAttribute("opacity","1");
+    el.classList.add("reveal");
+  }
+}
+
+function profileCard(id,label,icon){
+
+  return `
+    <div class="profile-card" id="${id}">
+
+      <div class="profile-icon">
+        <i class="fa-solid ${icon}"></i>
+      </div>
+
+      <div class="profile-content">
+
+        <div class="profile-label">${label}</div>
+
+        <div class="profile-value" id="${id}Value">
+          ?
+        </div>
+
+      </div>
+
+    </div>
+  `;
+}
+
+function skyline(){
+
+  return Array.from({length:12},(_,i)=>{
+
+    const x=i*49;
+    const h=40+(i*29)%85;
+
+    return `
+      ${rect(x,170-h,42,h,"#263653")}
+
+      ${Array.from({length:6},(_,j)=>`
+        ${rect(
+          x+7+(j%2)*18,
+          180-h+Math.floor(j/2)*15,
+          7,7,
+          j%3===0?"#FCE5A0":"#7890AE",
+          1
+        )}
+      `).join("")}
+    `;
+
+  }).join("")+
+  `
+    ${rect(220,65,25,105,"#7186A2",3)}
+    ${rect(265,65,25,105,"#7186A2",3)}
+    ${rect(310,65,25,105,"#7186A2",3)}
+
+    <path d="M205 62 Q280 40 350 62
+      L335 76 H220 Z" fill="#A9BDD2"/>
+  `;
+}
+
+function raceCar(x,y,color="#E94C50"){
+
+  return `
+    <g transform="translate(${x} ${y})">
+
+      ${rect(8,0,22,15,"#192333",4)}
+      ${rect(8,37,22,15,"#192333",4)}
+      ${rect(70,0,22,15,"#192333",4)}
+      ${rect(70,37,22,15,"#192333",4)}
+
+      <path d="M5 12 H65 L105 20 V32
+        L65 40 H5 Z" fill="${color}"/>
+
+      ${rect(0,7,12,38,color,2)}
+      ${rect(100,7,8,38,color,2)}
+
+      <ellipse cx="53" cy="26" rx="15" ry="10"
+        fill="#24334C"/>
+
+      <circle cx="56" cy="26" r="6" fill="#FFD071"/>
+
+      <path d="M72 26 H101"
+        stroke="#FFFFFF" stroke-width="4"/>
+
+    </g>
+  `;
+}
+
+function blockCharacter(color="#438FE5"){
+
+  return `
+    ${rect(238,54,84,76,"#FFD6A5",5)}
+    ${rect(238,54,84,20,"#614A38")}
+
+    ${rect(257,88,9,9,"#26334A")}
+    ${rect(294,88,9,9,"#26334A")}
+
+    <path d="M270 110 Q280 120 290 110"
+      stroke="#26334A" stroke-width="3" fill="none"/>
+
+    <rect id="characterShirt"
+      x="236" y="132" width="88" height="70"
+      rx="4" fill="${color}"/>
+
+    ${rect(204,132,29,69,"#FFD6A5",4)}
+    ${rect(327,132,29,69,"#FFD6A5",4)}
+
+    ${rect(238,205,39,48,"#394B70",3)}
+    ${rect(283,205,39,48,"#394B70",3)}
+  `;
+}
+
+/* ==================================================
+   TEN VISUAL SCENES
+================================================== */
+
+function buildVisual(){
+
+  const type=challenges[current].visual;
+
+  let markup="";
+
+  /* 1. FAVOURITE THINGS */
+
+  if(type==="favourites"){
+
+    $("scene").innerHTML=`
+      <div class="profile-scene">
+
+        <div class="profile-heading">
+          My Favourite Things
+        </div>
+
+        ${profileCard(
+          "favBook",
+          "Book or Movie",
+          "fa-book-open"
+        )}
+
+        ${profileCard(
+          "favFood",
+          "Favourite Food",
+          "fa-bowl-food"
+        )}
+
+        ${profileCard(
+          "favHobby",
+          "Favourite Hobby",
+          "fa-star"
+        )}
+
+      </div>
+    `;
+
+    note("Create your personalised profile.");
+
+    return;
+  }
+
+  /* 2. DREAM WEEKEND */
+
+  if(type==="weekend"){
+
+    $("scene").innerHTML=`
+      <div class="weekend-scene">
+
+        <div class="profile-heading">
+          My Dream Weekend
+        </div>
+
+        ${[1,2,3].map(i=>`
+          <div class="timeline-item">
+
+            <div class="timeline-number">${i}</div>
+
+            <div class="timeline-card"
+              id="activity${i}">
+              Your activity...
+            </div>
+
+          </div>
+        `).join("")}
+
+      </div>
+    `;
+
+    note("Plan a weekend full of things you enjoy.");
+
+    return;
+  }
+
+  /* 3. F1 NIGHT RACE */
+
+  if(type==="race"){
+
+    markup=`
+      ${rect(0,0,560,300,"url(#night)")}
+
+      ${skyline()}
+
+      ${rect(0,175,560,125,"#363C49")}
+
+      <path d="M0 180 H560 M0 292 H560"
+        stroke="white" stroke-width="4"/>
+
+      <path d="M0 230 H560"
+        stroke="white" stroke-width="3"
+        stroke-dasharray="18 15"/>
+
+      ${Array.from({length:10},(_,i)=>`
+        ${rect(i*56,170,28,8,"#FFFFFF")}
+        ${rect(i*56+28,170,28,8,"#E74C50")}
+      `).join("")}
+
+      ${Array.from({length:20},(_,i)=>
+        rect(
+          465+(i%2)*12,
+          180+Math.floor(i/2)*11,
+          12,11,
+          (Math.floor(i/2)+i%2)%2===0
+            ?"#FFFFFF"
+            :"#121826"
+        )
+      ).join("")}
+
+      <g id="raceCar">
+        ${raceCar(35,200)}
+      </g>
+
+      ${rect(165,12,230,48,"#101827",9)}
+
+      ${Array.from({length:5},(_,i)=>`
+        <circle id="raceLight${i}"
+          cx="${205+i*38}" cy="36"
+          r="12" fill="#465063"/>
+      `).join("")}
+
+      ${text(280,157,"MARINA BAY NIGHT RACE",13,"#FFD071")}
+
+      ${text(280,280,"Waiting for race start",13,
+        "white","raceStatus")}
+    `;
+  }
+
+  /* 4. FAVOURITE SUBJECTS */
+
+  if(type==="subjects"){
+
+    $("scene").innerHTML=`
+      <div class="subject-scene">
+
+        <div class="profile-heading">
+          Subjects I Enjoy
+        </div>
+
+        ${[0,1,2].map(i=>`
+          <div class="subject-card">
+
+            <div class="subject-title">
+
+              <span id="subjectName${i}">
+                Subject ${i+1}
+              </span>
+
+              <span id="subjectScore${i}">
+                -- / 10
+              </span>
+
+            </div>
+
+            <div class="rating-track">
+              <div class="rating-fill"
+                id="subjectFill${i}"></div>
+            </div>
+
+          </div>
+        `).join("")}
+
+      </div>
+    `;
+
+    note("Discover your favourite school subjects.");
+
+    return;
+  }
+
+  /* 5. FOOTBALL JERSEY */
+
+  if(type==="jersey"){
+
+    markup=`
+      ${rect(0,0,560,300,"#E8EDFA")}
+      ${rect(45,20,470,260,"#D9E1F4",15)}
+
+      <path d="M280 35 V49 L240 70 H320 Z"
+        stroke="#67748F" stroke-width="4" fill="none"/>
+
+      <g id="jersey" opacity=".3">
+
+        <path d="M225 66 L180 87 L135 133
+          L180 166 L211 138 V260 H349
+          V138 L380 166 L425 133
+          L380 87 L335 66
+          Q280 108 225 66 Z"
+          fill="#E64D59"
+          stroke="#BD3444" stroke-width="3"/>
+
+        <path d="M225 66 Q280 108 335 66"
+          fill="none" stroke="white" stroke-width="10"/>
+
+        <path d="M180 87 L210 105
+          M380 87 L350 105"
+          stroke="white" stroke-width="7"/>
+
+        ${text(280,135,"PLAYER",17,"white","jerseyName")}
+
+        ${text(280,218,"00",65,"white","jerseyNumber")}
+
+      </g>
+
+      ${rect(10,10,112,30,"#5E48C4",7)}
+
+      ${text(66,30,"JERSEY LAB",11)}
+    `;
+  }
+
+  /* 6. BUBBLE TEA */
+
+  if(type==="bubbletea"){
+
+    markup=`
+      ${rect(0,0,560,300,"#F6DDE9")}
+      ${rect(0,245,560,55,"#C58D72")}
+      ${rect(25,20,190,205,"#FFF8EF",12)}
+
+      ${text(120,49,"BUBBLE TEA",18,"#9B5475")}
+
+      <path d="M40 63 H200"
+        stroke="#D9A8BC" stroke-width="2"/>
+
+      ${text(42,90,"DRINK",11,"#9B5475","","start")}
+      ${text(42,111,"---",15,"#48334D","teaName","start")}
+
+      ${text(42,143,"CUPS",11,"#9B5475","","start")}
+      ${text(42,165,"---",17,"#48334D","teaCups","start")}
+
+      ${text(42,191,"PRICE / CUP",11,"#9B5475","","start")}
+      ${text(42,210,"---",15,"#48334D","teaPrice","start")}
+
+      <defs>
+        <clipPath id="cupClip">
+          <path d="M290 90 H455 L435 250 H310 Z"/>
+        </clipPath>
+      </defs>
+
+      <path d="M290 90 H455 L435 250 H310 Z"
+        fill="#FFFFFF75"
+        stroke="#9E7B80" stroke-width="3"/>
+
+      <g clip-path="url(#cupClip)">
+
+        <rect id="teaLiquid"
+          x="285" y="118"
+          width="180" height="135"
+          fill="#D5A275"
+          opacity="0"/>
+
+        ${Array.from({length:12},(_,i)=>`
+          <circle id="pearl${i}"
+            cx="${320+(i%6)*20}"
+            cy="${221+Math.floor(i/6)*16}"
+            r="7" fill="#50343A"
+            opacity="0"/>
+        `).join("")}
+
+      </g>
+
+      ${rect(285,78,175,16,"#F9F3EC",6)}
+
+      <path d="M390 25 L365 190"
+        stroke="#7B6ED4" stroke-width="13"
+        stroke-linecap="round"/>
+
+      <circle cx="372" cy="161" r="28" fill="#FFF3E2"/>
+
+      ${text(372,166,"TEA",13,"#9B5475")}
+
+      <g id="teaReady" opacity="0">
+
+        ${rect(255,260,240,27,"#19855A",7)}
+        ${text(375,278,"ORDER READY!",12)}
+
+      </g>
+    `;
+  }
+
+  /* 7. PERSONAL INTERESTS */
+
+  if(type==="interests"){
+
+    const items=[
+      ["Gaming","fa-gamepad"],
+      ["Sports","fa-futbol"],
+      ["Art","fa-palette"]
+    ];
+
+    $("scene").innerHTML=`
+      <div class="interest-scene">
+
+        ${items.map((item,i)=>`
+          <div class="interest-card" id="interest${i}">
+
+            <i class="fa-solid ${item[1]}"></i>
+
+            <strong>${item[0]}</strong>
+
+            <div class="interest-status"
+              id="interestStatus${i}">
+              ?
+            </div>
+
+          </div>
+        `).join("")}
+
+      </div>
+    `;
+
+    note("Every combination of interests is welcome.");
+
+    return;
+  }
+
+  /* 8. GAME CHARACTER */
+
+  if(type==="character"){
+
+    markup=`
+      ${rect(0,0,560,300,"#E2E9FA")}
+
+      <ellipse cx="280" cy="260" rx="130" ry="22"
+        fill="#A9B8D7"/>
+
+      ${rect(12,18,165,100,"#FFFFFF",10)}
+
+      ${text(94,40,"GAME",11,"#5E48C4")}
+
+      ${text(94,64,"---",12,"#26334A","gameName")}
+
+      ${text(94,86,"CHARACTER",10,"#5E48C4")}
+
+      ${text(94,106,"---",12,"#26334A","characterName")}
+
+      <g id="gameCharacter">
+
+        ${blockCharacter("#7B6ED4")}
+
+      </g>
+
+      ${rect(385,18,163,100,"#FFFFFF",10)}
+
+      ${text(466,40,"SPECIAL POWER",11,"#5E48C4")}
+
+      ${text(466,70,"---",12,"#26334A","powerName")}
+
+      <g id="powerStar" opacity="0">
+
+        <path d="M466 82 L471 93 L484 94
+          L474 102 L477 115 L466 108
+          L455 115 L458 102 L448 94 L461 93 Z"
+          fill="#FFD071"/>
+
+      </g>
+
+      ${text(280,32,"AVATAR STUDIO",15,"#5E48C4")}
+
+      <g id="characterReady" opacity="0">
+
+        ${rect(195,270,170,23,"#19855A",7)}
+        ${text(280,286,"CHARACTER CREATED!",10)}
+
+      </g>
+    `;
+  }
+
+  /* 9. F1 DRIVER DASHBOARD */
+
+  if(type==="dashboard"){
+
+    markup=`
+      ${rect(0,0,560,300,"#111C2E")}
+      ${rect(15,15,530,270,"#1D2D43",16)}
+
+      ${text(280,43,"F1 DRIVER DASHBOARD",17,"#FFD071")}
+
+      ${rect(35,60,490,38,"#0E1727",8)}
+
+      ${text(50,84,"Driver: ---",15,
+        "white","driverName","start")}
+
+      <circle cx="160" cy="190" r="65"
+        fill="#101A2C" stroke="#536C8B" stroke-width="5"/>
+
+      <path d="M113 224 A58 58 0 1 1 207 224"
+        fill="none" stroke="#438FE5" stroke-width="7"/>
+
+      ${Array.from({length:9},(_,i)=>{
+
+        const angle=(-220+i*32.5)*Math.PI/180;
+
+        return `
+          <line
+            x1="${160+48*Math.cos(angle)}"
+            y1="${190+48*Math.sin(angle)}"
+            x2="${160+56*Math.cos(angle)}"
+            y2="${190+56*Math.sin(angle)}"
+            stroke="#A6BAD2"
+            stroke-width="2"/>
+        `;
+
+      }).join("")}
+
+      ${text(160,179,"LAPS",11,"#A6BAD2")}
+      ${text(160,214,"--",35,"#FFD071","lapCount")}
+
+      ${rect(280,125,230,130,"#0E1727",12)}
+
+      ${text(395,155,"LAP TIME",13,"#A6BAD2")}
+      ${text(395,197,"--",32,"#78E4C3","lapTime")}
+      ${text(395,225,"SECONDS",10,"#A6BAD2")}
+
+      <g id="dashboardReady" opacity="0">
+        <circle cx="515" cy="33" r="6" fill="#78E4C3"/>
+      </g>
+    `;
+  }
+
+  /* 10. DREAM PROJECT */
+
+  if(type==="project"){
+
+    $("scene").innerHTML=`
+      <div class="project-scene">
+
+        <div class="project-window">
+
+          <div class="project-bar">
+
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+
+            <span style="margin-left:10px">
+              My Dream Project
+            </span>
+
+          </div>
+
+          <div class="project-body">
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <div class="project-name" id="projectName">
+              Your Project
+            </div>
+
+            <div class="project-type" id="projectType">
+              What will you create?
+            </div>
+
+            <div class="feature" id="featureCard1">
+
+              <i class="fa-solid fa-star"></i>
+
+              <span id="projectFeature1">
+                Feature 1
+              </span>
+
+            </div>
+
+            <div class="feature" id="featureCard2">
+
+              <i class="fa-solid fa-star"></i>
+
+              <span id="projectFeature2">
+                Feature 2
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    `;
+
+    note("Turn your idea into a project plan.");
+
+    return;
+  }
+
+  $("scene").innerHTML=svg(markup);
+
+  note("Run your code to activate the animation.");
+}
+
+/* ==================================================
+   OUTPUT-DRIVEN ANIMATIONS
+================================================== */
+
+function animateExecution(record){
+
+  clearAnimation();
+
+  buildVisual();
+
+  if(!record || !record.passed){
+
+    note("Complete the code to see the animation.");
+
+    return;
+  }
+
+  const type=challenges[current].visual;
+  const p=record.parsed;
+
+  /* FAVOURITE THINGS */
+
+  if(type==="favourites"){
+
+    ["favBook","favFood","favHobby"].forEach((id,i)=>{
+
+      schedule(()=>{
+
+        setText(id+"Value",p[i]);
+
+        addClass(id,"revealed");
+
+      },250+i*500);
+    });
+
+    schedule(()=>{
+      note("Your personalised profile is ready!");
+    },1800);
+  }
+
+  /* WEEKEND */
+
+  if(type==="weekend"){
+
+    p.forEach((activity,i)=>{
+
+      schedule(()=>{
+
+        setText("activity"+(i+1),activity);
+
+        addClass("activity"+(i+1),"revealed");
+
+      },250+i*600);
+    });
+
+    schedule(()=>{
+      note("Your dream weekend is planned!");
+    },2100);
+  }
+
+  /* F1 RACE */
+
+  if(type==="race"){
+
+    setText("raceStatus",p[0]);
+
+    for(let i=0;i<5;i++){
+
+      schedule(()=>{
+
+        $("raceLight"+i).setAttribute("fill","#F04455");
+
+      },300+i*350);
+    }
+
+    schedule(()=>{
+      setText("raceStatus",p[1]);
+    },400);
+
+    schedule(()=>{
+
+      for(let i=0;i<5;i++){
+
+        $("raceLight"+i).setAttribute("fill","#465063");
+      }
+
+      setText("raceStatus",p[2]);
+
+    },2200);
+
+    schedule(()=>{
+
+      setText("raceStatus",p[3]);
+
+      addClass("raceCar","race-drive");
+
+      note("The night race has begun!");
+
+    },2500);
+  }
+
+  /* FAVOURITE SUBJECTS */
+
+  if(type==="subjects"){
+
+    p.forEach((subject,i)=>{
+
+      schedule(()=>{
+
+        setText("subjectName"+i,subject.name);
+
+        setText("subjectScore"+i,
+          subject.rating+" / 10");
+
+        $("subjectFill"+i).style.width=
+          subject.rating*10+"%";
+
+      },250+i*500);
+    });
+
+    schedule(()=>{
+      note("Your subject preferences are displayed!");
+    },1900);
+  }
+
+  /* JERSEY */
+
+  if(type==="jersey"){
+
+    schedule(()=>{
+
+      setText(
+        "jerseyName",
+        String(p[0]).toUpperCase().slice(0,18)
+      );
+
+      setText("jerseyNumber",p[1]);
+
+      $("jersey").setAttribute("opacity","1");
+
+      addClass("jersey","jersey-pop");
+
+      note("Your football jersey is ready!");
+
+    },300);
+  }
+
+  /* BUBBLE TEA */
+
+  if(type==="bubbletea"){
+
+    setText("teaName",String(p[0]).slice(0,19));
+
+    setText("teaCups",p[1]);
+
+    setText("teaPrice","SGD "+Number(p[2]).toFixed(2));
+
+    schedule(()=>{
+
+      $("teaLiquid").setAttribute("opacity","1");
+
+      addClass("teaLiquid","tea-fill");
+
+    },200);
+
+    for(let i=0;i<12;i++){
+
+      schedule(()=>{
+
+        $("pearl"+i).setAttribute("opacity","1");
+
+        addClass("pearl"+i,"pearl-drop");
+
+      },1000+i*70);
+    }
+
+    schedule(()=>{
+
+      showGroup("teaReady");
+
+      note("Your bubble tea order is ready!");
+
+    },2600);
+  }
+
+  /* INTERESTS */
+
+  if(type==="interests"){
+
+    p.forEach((value,i)=>{
+
+      schedule(()=>{
+
+        addClass("interest"+i,value?"yes":"no");
+
+        setText(
+          "interestStatus"+i,
+          value?"True — I enjoy it":"False — Not my thing"
+        );
+
+      },250+i*500);
+    });
+
+    schedule(()=>{
+      note("Your interests have been displayed!");
+    },1900);
+  }
+
+  /* GAME CHARACTER */
+
+  if(type==="character"){
+
+    schedule(()=>{
+
+      setText("gameName",String(p[0]).slice(0,20));
+
+      setText("characterName",String(p[1]).slice(0,20));
+
+    },300);
+
+    schedule(()=>{
+
+      setText("powerName",String(p[2]).slice(0,20));
+
+      showGroup("powerStar");
+
+      addClass("gameCharacter","character-jump");
+
+    },1000);
+
+    schedule(()=>{
+
+      showGroup("characterReady");
+
+      note("Your game character is ready!");
+
+    },2400);
+  }
+
+  /* DRIVER DASHBOARD */
+
+  if(type==="dashboard"){
+
+    schedule(()=>{
+      setText("driverName","Driver: "+String(p[0]).slice(0,30));
+    },250);
+
+    schedule(()=>{
+
+      setText("lapCount",p[1]);
+
+      note("Updating race information...");
+
+    },800);
+
+    schedule(()=>{
+
+      setText("lapTime",p[2]);
+
+      showGroup("dashboardReady");
+
+      note("Driver dashboard updated!");
+
+    },1500);
+  }
+
+  /* DREAM PROJECT */
+
+  if(type==="project"){
+
+    schedule(()=>{
+
+      setText("projectType",p[2]);
+
+      setText("projectName",p[3]);
+
+    },300);
+
+    schedule(()=>{
+
+      setText("projectFeature1",p[4]);
+
+      addClass("featureCard1","revealed");
+
+    },900);
+
+    schedule(()=>{
+
+      setText("projectFeature2",p[5]);
+
+      addClass("featureCard2","revealed");
+
+    },1500);
+
+    schedule(()=>{
+
+      note("Your dream project plan is ready!");
+
+    },2100);
+  }
+}
+
+function replayAnimation(){
+
+  if(running)return;
+
+  animateExecution(lastRun[current]);
+}
+
+/* ==================================================
+   PYTHON EXECUTION
+================================================== */
+
+const pythonSource=String.raw`
+import ast
+import io
+import json
+import tokenize
+import contextlib
+import math
+
+payload=json.loads(_challenge_payload)
+
+def run_student():
+
+    capture=io.StringIO()
+
+    try:
+
+        code=payload["code"]
+        rule=payload["rule"]
+
+        tree=ast.parse(code)
+
+        allowed_nodes=(
+            ast.Module,
+            ast.Expr,
+            ast.Assign,
+            ast.Name,
+            ast.Load,
+            ast.Store,
+            ast.Constant,
+            ast.Call,
+            ast.keyword,
+            ast.BinOp,
+            ast.Add,
+            ast.UnaryOp,
+            ast.USub,
+            ast.UAdd,
+            ast.JoinedStr,
+            ast.FormattedValue
+        )
+
+        for node in ast.walk(tree):
+
+            if not isinstance(node, allowed_nodes):
+
+                return {
+                    "output":"",
+                    "error":"Use only print, variables, data types and input."
+                }
+
+            if isinstance(node, ast.Name):
+
+                if node.id.startswith("_"):
+
+                    return {
+                        "output":"",
+                        "error":"Use simple variable names."
+                    }
+
+        allowed_calls={
+            "print","input","int","float","str","bool"
+        }
+
+        calls=[]
+
+        for node in ast.walk(tree):
+
+            if isinstance(node, ast.Call):
+
+                if not isinstance(node.func, ast.Name):
+
+                    return {
+                        "output":"",
+                        "error":"Use basic Python functions."
+                    }
+
+                name=node.func.id
+
+                if name not in allowed_calls:
+
+                    return {
+                        "output":"",
+                        "error":"Use basic Python functions."
+                    }
+
+                calls.append(name)
+
+        if "print" not in calls:
+
+            return {
+                "output":"",
+                "error":"Use print() to display your answer."
+            }
+
+        if "printCount" in rule:
+
+            required=rule["printCount"]
+
+            if calls.count("print")!=required:
+
+                return {
+                    "output":"",
+                    "error":f"Use exactly {required} print() statement(s)."
+                }
+
+        tokens=list(
+            tokenize.generate_tokens(
+                io.StringIO(code).readline
+            )
+        )
+
+        strings=[
+            token.string
+            for token in tokens
+            if token.type==tokenize.STRING
+        ]
+
+        if rule.get("newline"):
+
+            if not any("\\n" in s for s in strings):
+
+                return {
+                    "output":"",
+                    "error":"Use \\n inside your print statement."
+                }
+
+        if rule.get("tab"):
+
+            if not any("\\t" in s for s in strings):
+
+                return {
+                    "output":"",
+                    "error":"Use \\t to separate the columns."
+                }
+
+        if rule.get("triple"):
+
+            if not any(
+                s.lstrip("rRuUbBfF").startswith("'''")
+                for s in strings
+            ):
+
+                return {
+                    "output":"",
+                    "error":"Use triple single quotes (''')."
+                }
+
+        required_inputs=rule.get("inputCount",0)
+
+        if calls.count("input")!=required_inputs:
+
+            return {
+                "output":"",
+                "error":f"Use {required_inputs} input() statement(s)."
+            }
+
+        for conversion in rule.get("conversions",[]):
+
+            name=conversion["name"]
+
+            if name not in calls:
+
+                return {
+                    "output":"",
+                    "error":f"Use {name}() to convert the numeric input."
+                }
+
+        values=iter(payload["values"])
+
+        consumed=[]
+
+        converted={
+            "int":[],
+            "float":[]
+        }
+
+        def custom_input(prompt=""):
+
+            try:
+
+                value=next(values)
+
+                consumed.append(value)
+
+                return value
+
+            except StopIteration:
+
+                raise EOFError("Not enough test inputs.")
+
+        def tracked_int(value=0):
+
+            result=int(value)
+
+            converted["int"].append(result)
+
+            return result
+
+        def tracked_float(value=0):
+
+            result=float(value)
+
+            converted["float"].append(result)
+
+            return result
+
+        def limited_print(*args, **kwargs):
+
+            print(*args, **kwargs)
+
+            if capture.tell()>12000:
+
+                raise ValueError("Keep your output short.")
+
+        safe_builtins={
+            "print":limited_print,
+            "input":custom_input,
+            "int":tracked_int,
+            "float":tracked_float,
+            "str":str,
+            "bool":bool
+        }
+
+        scope={
+            "__builtins__":safe_builtins,
+            "__name__":"__main__"
+        }
+
+        with contextlib.redirect_stdout(capture):
+
+            exec(
+                compile(tree,"<student>","exec"),
+                scope
+            )
+
+        # Check required variable types.
+
+        for name,typename in rule.get("types",{}).items():
+
+            if name not in scope:
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"Create a variable called {name}."
+                }
+
+            if type(scope[name]).__name__!=typename:
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"{name} must use the {typename} data type."
+                }
+
+        # Check fixed variable values.
+
+        for name,expected in rule.get("variables",{}).items():
+
+            if name not in scope:
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"Create a variable called {name}."
+                }
+
+            actual=scope[name]
+
+            if type(actual) is not type(expected):
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"Check the data type of {name}."
+                }
+
+            if isinstance(expected,float):
+
+                correct=math.isclose(
+                    actual,
+                    expected,
+                    rel_tol=1e-9,
+                    abs_tol=1e-9
+                )
+
+            else:
+
+                correct=actual==expected
+
+            if not correct:
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"Check the value stored in {name}."
+                }
+
+        for name,limits in rule.get("ranges",{}).items():
+
+            if name not in scope:
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"Create the variable {name}."
+                }
+
+            if not limits[0]<=scope[name]<=limits[1]:
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"{name} should be between {limits[0]} and {limits[1]}."
+                }
+
+        if len(consumed)!=required_inputs:
+
+            return {
+                "output":capture.getvalue(),
+                "error":"Read all the required inputs."
+            }
+
+        # Check numeric input conversions.
+
+        for conversion in rule.get("conversions",[]):
+
+            name=conversion["name"]
+
+            index=conversion["index"]
+
+            raw=payload["values"][index]
+
+            expected_value=(
+                int(raw) if name=="int" else float(raw)
+            )
+
+            if expected_value not in converted[name]:
+
+                return {
+                    "output":capture.getvalue(),
+                    "error":f"Convert the required input using {name}()."
+                }
+
+        # Return variable values for personalised validation.
+
+        student_variables={}
+
+        for name,value in scope.items():
+
+            if name.startswith("__"):
+
+                continue
+
+            if type(value) in (str,int,bool,float):
+
+                if type(value) is float and not math.isfinite(value):
+
+                    continue
+
+                student_variables[name]=value
+
+        return {
+            "output":capture.getvalue(),
+            "variables":student_variables,
+            "error":None
+        }
+
+    except SyntaxError as error:
+
+        return {
+            "output":capture.getvalue(),
+            "error":f"Line {error.lineno}: {error.msg}"
+        }
+
+    except Exception as error:
+
+        return {
+            "output":capture.getvalue(),
+            "error":type(error).__name__+": "+str(error)
+        }
+
+json.dumps(run_student(),allow_nan=False)
+`;
+
+/* ==================================================
+   PYODIDE WEB WORKER
+================================================== */
+
+const workerSource=String.raw`
+
+let pyodide=null;
+
+async function getPython(){
+
+  if(!pyodide){
+
+    importScripts(
+      "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
+    );
+
+    pyodide=await loadPyodide();
+  }
+
+  return pyodide;
+}
+
+self.onmessage=async event=>{
+
+  const {id,code,values,rule}=event.data;
+
+  try{
+
+    const py=await getPython();
+
+    py.globals.set(
+      "_challenge_payload",
+      JSON.stringify({code,values,rule})
+    );
+
+    let result;
+
+    try{
+
+      result=await py.runPythonAsync(PYTHON_SOURCE);
+
+    }finally{
+
+      py.globals.delete("_challenge_payload");
+    }
+
+    self.postMessage({
+      id,
+      success:true,
+      result:JSON.parse(String(result))
+    });
+
+  }catch(error){
+
+    self.postMessage({
+      id,
+      success:false,
+      error:String(error.message||error)
+    });
+  }
+};
+`;
+
+let worker=null;
+let requests=new Map();
+let requestId=0;
+
+function createWorker(){
+
+  const source=
+    "const PYTHON_SOURCE="+
+    JSON.stringify(pythonSource)+
+    ";\n"+workerSource;
+
+  const blob=new Blob(
+    [source],
+    {type:"text/javascript"}
+  );
+
+  const url=URL.createObjectURL(blob);
+
+  const instance=new Worker(url);
+
+  URL.revokeObjectURL(url);
+
+  return instance;
+}
+
+function resetWorker(error){
+
+  if(worker){
+
+    worker.terminate();
+    worker=null;
+  }
+
+  for(const pending of requests.values()){
+
+    clearTimeout(pending.timeout);
+
+    pending.reject(error);
+  }
+
+  requests.clear();
+}
+
+function ensureWorker(){
+
+  if(worker)return worker;
+
+  worker=createWorker();
+
+  worker.onmessage=event=>{
+
+    const {id,success,result,error}=event.data;
+
+    const pending=requests.get(id);
+
+    if(!pending)return;
+
+    clearTimeout(pending.timeout);
+
+    requests.delete(id);
+
+    if(success){
+
+      pending.resolve(result);
+
+    }else{
+
+      pending.reject(new Error(error));
+    }
+  };
+
+  worker.onerror=event=>{
+
+    resetWorker(
+      new Error(event.message||"Python engine failed.")
+    );
+  };
+
+  return worker;
+}
+
+function executePython(code,values,rule){
+
+  return new Promise((resolve,reject)=>{
+
+    let instance;
+
+    try{
+
+      instance=ensureWorker();
+
+    }catch(error){
+
+      reject(error);
+
+      return;
+    }
+
+    const id=++requestId;
+
+    const timeout=setTimeout(()=>{
+
+      resetWorker(
+        new Error("Python execution timed out.")
+      );
+
+    },90000);
+
+    requests.set(id,{
+      resolve,
+      reject,
+      timeout
+    });
+
+    instance.postMessage({
+      id,
+      code,
+      values,
+      rule
+    });
+  });
+}
+
+/* ==================================================
+   FLEXIBLE VALIDATION
+   - Ignores unnecessary spaces
+   - Accepts equivalent decimals
+   - Accepts personalised answers
+================================================== */
+
+function normalizeText(value){
+
+  return String(value)
+    .normalize("NFKC")
+    .replace(/\s+/g,"")
+    .toLowerCase();
+}
+
+function numericEqual(actual,expected){
+
+  if(!Number.isFinite(actual) ||
+     !Number.isFinite(expected)){
+
+    return false;
+  }
+
+  const tolerance=Math.max(
+    1e-9,
+    1e-12*Math.max(
+      Math.abs(actual),
+      Math.abs(expected)
+    )
+  );
+
+  return Math.abs(actual-expected)<=tolerance;
+}
+
+function cleanLines(output){
+
+  return String(output)
+    .replace(/\r\n?/g,"\n")
+    .split("\n")
+    .map(line=>line.trim())
+    .filter(line=>line.length>0);
+}
+
+function fail(message){
+
+  return {
+    passed:false,
+    message
+  };
+}
+
+function extractValue(line,label){
+
+  // Match labels while ignoring spaces.
+  // Preserve the student's original answer.
+
+  const characters=String(label)
+    .replace(/\s+/g,"")
+    .split("")
+    .map(ch=>
+      ch.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")
+    );
+
+  const pattern=new RegExp(
+    "^\\s*"+
+    characters.join("\\s*")+
+    "\\s*(?::|=|-)?\\s*",
+    "i"
+  );
+
+  const match=line.match(pattern);
+
+  if(!match)return null;
+
+  return line.slice(match[0].length).trim();
+}
+
+function parseNumber(value){
+
+  const compact=String(value).replace(/\s+/g,"");
+
+  const pattern=
+    /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+
+  if(!pattern.test(compact))return null;
+
+  const number=Number(compact);
+
+  return Number.isFinite(number)?number:null;
+}
+
+function sameValue(a,b){
+
+  if(typeof b==="number"){
+
+    return typeof a==="number" &&
+      numericEqual(a,b);
+  }
+
+  if(typeof b==="boolean"){
+
+    return a===b;
+  }
+
+  return normalizeText(a)===normalizeText(b);
+}
+
+/* SPECIAL VALIDATION FOR SUBJECT TABLE */
+
+function validateSubjects(output){
+
+  const lines=cleanLines(output);
+
+  if(lines.length!==4){
+
+    return fail(
+      "Print the headings and three subject ratings."
+    );
+  }
+
+  if(normalizeText(lines[0])!=="subjectrating"){
+
+    return fail(
+      "Use Subject and Rating as the headings."
+    );
+  }
+
+  const parsed=[];
+
+  for(let i=1;i<4;i++){
+
+    // Accept tabs or ordinary spaces.
+    // The final number is treated as the rating.
+
+    const match=lines[i].match(
+      /^(.+?)\s+([+-]?\d+(?:\.\d+)?)$/
+    );
+
+    if(!match){
+
+      return fail(
+        `Line ${i+1}: Print a subject followed by its rating.`
+      );
+    }
+
+    const name=match[1].trim();
+
+    const rating=Number(match[2]);
+
+    if(!name){
+
+      return fail("Enter a subject name.");
+    }
+
+    if(!Number.isInteger(rating) ||
+       rating<1 ||
+       rating>10){
+
+      return fail(
+        "Use a whole-number rating from 1 to 10."
+      );
+    }
+
+    parsed.push({name,rating});
+  }
+
+  return {
+    passed:true,
+    parsed
+  };
+}
+
+/* GENERAL VALIDATION */
+
+function validateOutput(result,c,values){
+
+  if(c.special==="subjects"){
+
+    return validateSubjects(result.output);
+  }
+
+  const expected=c.expected(values);
+
+  const lines=cleanLines(result.output);
+
+  if(lines.length!==expected.length){
+
+    return fail(
+      `Your output should have ${expected.length} lines.`
+    );
+  }
+
+  const parsed=[];
+
+  for(let i=0;i<expected.length;i++){
+
+    const item=expected[i];
+
+    const actual=lines[i];
+
+    /* Fixed plain-text lines */
+
+    if(typeof item==="string"){
+
+      if(normalizeText(actual)!==normalizeText(item)){
+
+        return fail(
+          `Check line ${i+1} of your output.`
+        );
+      }
+
+      parsed.push(actual);
+
+      continue;
+    }
+
+    /* Labelled output */
+
+    let value=extractValue(actual,item.label);
+
+    if(value===null){
+
+      return fail(
+        `Include the label "${item.label}".`
+      );
+    }
+
+    if(!value){
+
+      return fail(
+        `Add an answer for "${item.label}".`
+      );
+    }
+
+    const type=item.type;
+
+    let parsedValue;
+
+    /* Numeric values */
+
+    if(["number","int","float"].includes(type)){
+
+      parsedValue=parseNumber(value);
+
+      if(parsedValue===null){
+
+        return fail(
+          `Print a number for "${item.label}".`
+        );
+      }
+
+      if(type==="int" &&
+         !Number.isInteger(parsedValue)){
+
+        return fail(
+          `Use a whole number for "${item.label}".`
+        );
+      }
+
+    /* Boolean values */
+
+    }else if(["bool","boolean"].includes(type)){
+
+      const boolean=normalizeText(value);
+
+      if(boolean!=="true" && boolean!=="false"){
+
+        return fail(
+          `Print True or False for "${item.label}".`
+        );
+      }
+
+      parsedValue=boolean==="true";
+
+    /* Text values */
+
+    }else{
+
+      parsedValue=value.trim();
+    }
+
+    /* Personal answers are not compared to examples. */
+
+    if(!item.personal){
+
+      if(!sameValue(parsedValue,item.value)){
+
+        return fail(
+          `Check the value of "${item.label}".`
+        );
+      }
+    }
+
+    /* Ensure the printed value matches its variable. */
+
+    const variableName=
+      c.rule.outputVariables?.[i];
+
+    if(variableName){
+
+      const variableValue=
+        result.variables?.[variableName];
+
+      if(variableValue===undefined){
+
+        return fail(
+          `Create the variable ${variableName}.`
+        );
+      }
+
+      if(!sameValue(parsedValue,variableValue)){
+
+        return fail(
+          `Print the value stored in ${variableName}.`
+        );
+      }
+    }
+
+    parsed.push(parsedValue);
+  }
+
+  return {
+    passed:true,
+    parsed
+  };
+}
+
+/* ==================================================
+   RUN CODE
+================================================== */
+
+function showFeedback(message,good=false){
+
+  $("feedback").textContent=message;
+
+  $("feedback").className=
+    "feedback "+(good?"good":"bad");
+}
+
+function celebrate(count=100){
+
+  if(typeof confetti==="function"){
+
+    confetti({
+      particleCount:count,
+      spread:85,
+      origin:{y:.65},
+      colors:[
+        "#5E48C4",
+        "#FFD071",
+        "#7B6ED4",
+        "#39BFA5",
+        "#F08BAE"
+      ]
+    });
+  }
+}
+
+function setBusy(busy){
+
+  running=busy;
+
+  $("runBtn").disabled=busy;
+  $("resetBtn").disabled=busy;
+  $("editor").disabled=busy;
+
+  $("inputGrid")
+    .querySelectorAll("input")
+    .forEach(input=>{
+
+      input.disabled=busy;
+    });
+
+  $("runBtn").innerHTML=busy
+    ?"Running Python..."
+    :'<i class="fa-solid fa-play"></i> Run Code';
+
+  $("nextChallenge").disabled=
+    busy || !completed.has(current);
+
+  updateNav();
+}
+
+async function runCode(){
+
+  if(running ||
+     current<0 ||
+     current>=challenges.length)return;
+
+  const index=current;
+
+  const c=challenges[index];
+
+  const code=$("editor").value;
+
+  const values=getValues();
+
+  const inputError=validateInputs(c,values);
+
+  if(inputError){
+
+    showFeedback(inputError);
+
+    return;
+  }
+
+  if(code.length>10000){
+
+    showFeedback("Keep your code short for this challenge.");
+
+    return;
+  }
+
+  savedCode[index]=code;
+
+  savedInputs[index]=values;
+
+  const wasCompleted=completed.has(index);
+
+  completed.delete(index);
+
+  delete lastRun[index];
+
+  setBusy(true);
+
+  $("feedback").className="feedback";
+
+  $("feedback").textContent=
+    worker?"Running your code...":"Loading Python...";
+
+  $("output").textContent="Running Python...";
+
+  clearAnimation();
+
+  buildVisual();
+
+  try{
+
+    const result=await executePython(
+      code,
+      values,
+      c.rule
+    );
+
+    $("output").textContent=
+      result.output||
+      result.error||
+      "(No output)";
+
+    if(result.error){
+
+      showFeedback(result.error);
+
+      note("Check your code and try again.");
+
+      return;
+    }
+
+    const validation=validateOutput(
+      result,
+      c,
+      values
+    );
+
+    if(!validation.passed){
+
+      showFeedback(validation.message);
+
+      note("Check the output format.");
+
+      return;
+    }
+
+    /* Test different inputs automatically. */
+
+    $("feedback").textContent=
+      "Checking your code...";
+
+    for(const testValues of c.tests||[]){
+
+      const test=await executePython(
+        code,
+        testValues,
+        c.rule
+      );
+
+      const check=test.error
+
+        ?{
+          passed:false,
+          message:test.error
+        }
+
+        :validateOutput(
+          test,
+          c,
+          testValues
+        );
+
+      if(!check.passed){
+
+        const details=(c.inputs||[]).map(
+          (f,i)=>`${f.label}: ${testValues[i]}`
+        ).join("\n");
+
+        showFeedback(
+          "Try these inputs:\n"+
+          details+
+          "\n\nExpected:\n"+
+          expectedText(c,testValues)+
+          "\n\nYour output:\n"+
+          (test.error||test.output||"(No output)")+
+          "\n\n"+check.message
+        );
+
+        note("Your code should work with different inputs.");
+
+        return;
+      }
+    }
+
+    completed.add(index);
+
+    lastRun[index]={
+      output:result.output,
+      values:[...values],
+      parsed:validation.parsed,
+      passed:true
+    };
+
+    showFeedback(
+      "Excellent! Challenge completed!",
+      true
+    );
+
+    animateExecution(lastRun[index]);
+
+    if(!wasCompleted){
+
+      celebrate();
+    }
+
+  }catch(error){
+
+    $("output").textContent=
+      String(error.message||error);
+
+    showFeedback(
+      "Python could not run. Check your internet connection and try again."
+    );
+
+  }finally{
+
+    setBusy(false);
+  }
+}
+
+/* ==================================================
+   EDITOR AND NAVIGATION
+================================================== */
+
+$("editor").addEventListener("input",()=>{
+
+  if(current>=0 && current<challenges.length){
+
+    savedCode[current]=$("editor").value;
+
+    invalidateCurrent();
+  }
+});
+
+$("editor").addEventListener("keydown",event=>{
+
+  if(event.key==="Tab"){
+
+    event.preventDefault();
+
+    event.target.setRangeText(
+      "    ",
+      event.target.selectionStart,
+      event.target.selectionEnd,
+      "end"
+    );
+
+    savedCode[current]=$("editor").value;
+
+    invalidateCurrent();
+  }
+
+  if(event.key==="Enter" &&
+     (event.ctrlKey||event.metaKey)){
+
+    event.preventDefault();
+
+    runCode();
+  }
+});
+
+document.addEventListener("keydown",event=>{
+
+  if(["TEXTAREA","INPUT","SELECT"].includes(
+    event.target.tagName
+  ))return;
+
+  if(event.key==="ArrowLeft")previous();
+
+  if(event.key==="ArrowRight")forward();
+});
+
+updateNav();
+
+</script>
+
+</body>
+</html>
